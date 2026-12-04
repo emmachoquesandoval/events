@@ -12,6 +12,7 @@ public interface EventRepository extends JpaRepository<Event, Long> {
     List<Event> findAllByOrderByStartDateAsc();
     Event findById(long id);
 
+    List<Event> id(Long id);
 }
 /**
  * Endpoints Bàsics (CRUD):
