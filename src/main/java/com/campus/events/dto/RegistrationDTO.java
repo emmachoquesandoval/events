@@ -1,6 +1,8 @@
 package com.campus.events.dto;
 
+import java.time.LocalDate;
+
 public record RegistrationDTO(
-        Long eventId,
-        Long participantId
+        LocalDate registrationDate,
+        Enum status
 ) {}

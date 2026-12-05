@@ -8,7 +8,7 @@ import java.util.List;
 
 @Mapper(componentModel = "spring")
 public interface RegistrationMapper {
-    RegistrationDTO toDTO(Registration registration);
-    List<RegistrationDTO> toDTOs(List<Registration> registrations);
+    RegistrationDTO toDto(Registration registration);
+    List<RegistrationDTO> toDto(List<Registration> registrations);
     Registration toEntity(RegistrationDTO registrationDTO);
 }

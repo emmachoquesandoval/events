@@ -9,17 +9,7 @@ import java.util.List;
 
 @Repository
 public interface EventRepository extends JpaRepository<Event, Long> {
-    List<Event> findAllByOrderByStartDateAsc();
+    List<Event> findAllByOrderByStartDateTimeAsc();
     Event findById(long id);
 
-    List<Event> id(Long id);
 }
-/**
- * Endpoints Bàsics (CRUD):
- * GET /events: Retorna una llista de tots els esdeveniments.
- * GET /events/{id}: Retorna els detalls d'un esdeveniment específic.
- * POST /events: Crea un nou esdeveniment.
- * PUT /events/{id}: Actualitza un esdeveniment existent.
- * DELETE /events/{id}: Elimina un esdeveniment.
- * Implementar operacions CRUD similars per a Participant.
- */
