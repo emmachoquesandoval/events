@@ -1,0 +1,16 @@
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://172.16.0.3:5432/campus
+    username: daw2
+    password: secreto
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    defer-datasource-initialization: true
+
+  sql:
+    init:
+      mode: never
+      encoding: UTF-8

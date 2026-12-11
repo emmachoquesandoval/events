@@ -1,5 +1,4 @@
 package com.campus.events.controller.rest;
-
 import com.campus.events.dto.EventDTO;
 import com.campus.events.service.EventService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,5 +26,4 @@ public class EventResource {
     public ResponseEntity<EventDTO> getEventById(@PathVariable Long id) {
         return ResponseEntity.ok(eventService.getEventById(id));
     }
-
 }
