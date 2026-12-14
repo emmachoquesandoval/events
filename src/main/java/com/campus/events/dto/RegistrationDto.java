@@ -1,8 +1,11 @@
 package com.campus.events.dto;
 
+import com.campus.events.model.RegistrationStatus;
+
 import java.time.LocalDate;
 
 public record RegistrationDto(
         LocalDate registrationDate,
-        Enum status
+        // Se ha cambiado Enum status por:
+        RegistrationStatus status
 ) {}

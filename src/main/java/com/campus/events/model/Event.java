@@ -34,7 +34,7 @@ public class Event {
     private LocalDateTime endDateTime;
 
     @Column(name = "status", nullable = false)
-    private Enum status;
+    private EventStatus status;
 
     @OneToMany(mappedBy = "event", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
     private List<Registration> registrations = new ArrayList<>();

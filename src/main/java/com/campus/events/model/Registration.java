@@ -21,7 +21,7 @@ public class Registration {
     private LocalDate registrationDate;
 
     @Column(nullable = false)
-    private Enum status;
+    private RegistrationStatus status;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "event_id")

@@ -1,0 +1,57 @@
+### Crear evento 1
+POST http://localhost:8080/api/v1/events
+Content-Type: application/json
+
+{
+  "title": "Evento para modificar",
+  "description": "Este evento se modificará",
+  "location": "Aula 3",
+  "startDateTime": "2026-12-21T10:00:00",
+  "endDateTime": "2026-12-21T11:00:00",
+  "status": "PLANNED"
+}
+
+### Crear evento 2
+POST http://localhost:8080/api/v1/events
+Content-Type: application/json
+
+{
+  "title": "Evento para borrar",
+  "description": "Este evento se borrará",
+  "location": "Aula 4",
+  "startDateTime": "2026-12-22T10:00:00",
+  "endDateTime": "2026-12-22T11:00:00",
+  "status": "PLANNED"
+}
+
+### Crear evento 3
+POST http://localhost:8080/api/v1/events
+Content-Type: application/json
+
+{
+  "title": "Evento sin modificar",
+  "description": "Este evento se dejará tal cual",
+  "location": "Aula 6",
+  "startDateTime": "2026-12-23T10:00:00",
+  "endDateTime": "2026-12-23T11:00:00",
+  "status": "PLANNED"
+}
+
+### Modificar el primer evento (ID esperado: 3)
+PUT http://localhost:8080/api/v1/events/3
+Content-Type: application/json
+
+{
+  "title": "Evento modificado",
+  "description": "Se ha actualizado este evento",
+  "location": "Aula 8",
+  "startDateTime": "2026-12-21T10:00:00",
+  "endDateTime": "2026-12-21T11:00:00",
+  "status": "PLANNED"
+}
+
+### Borrar el segundo evento (ID esperado: 4)
+DELETE http://localhost:8080/api/v1/events/4
+
+### Consultar el tercer evento, que debe seguir igual (ID esperado: 5)
+GET http://localhost:8080/api/v1/events/5

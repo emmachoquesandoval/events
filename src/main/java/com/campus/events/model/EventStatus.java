@@ -1,7 +1,7 @@
 package com.campus.events.model;
 
 public enum EventStatus {
-    PLANNED,
-    CANCELLED,
-    COMPLETED
+    PLANNED,    //0 en la tabla
+    CANCELLED,  //1
+    COMPLETED   //2
 }

@@ -31,13 +31,13 @@ public class EventResource {
         return ResponseEntity.ok(edto);
     }
 
-    @PutMapping("events/{id}")
+    @PutMapping("/{id}")
     public ResponseEntity<EventDto> updateEvent(@PathVariable Long id, @RequestBody EventDto eventDTO) {
         EventDto edto = eventService.updateEvent(id, eventDTO);
         return ResponseEntity.ok(edto);
     }
 
-    @DeleteMapping("events/{id}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteEvent(@PathVariable("id") Long id) {
         eventService.deleteEvent(id);
         return ResponseEntity.ok(null);

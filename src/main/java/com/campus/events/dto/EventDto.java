@@ -1,5 +1,7 @@
 package com.campus.events.dto;
 
+import com.campus.events.model.EventStatus;
+
 import java.time.LocalDateTime;
 
 public record EventDto(
@@ -8,5 +10,6 @@ public record EventDto(
         String location,
         LocalDateTime startDateTime,
         LocalDateTime endDateTime,
-        Enum status
+        // cambio: Enum status
+        EventStatus status
 ) {}
