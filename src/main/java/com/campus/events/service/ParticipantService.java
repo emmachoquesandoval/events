@@ -1,8 +1,7 @@
 package com.campus.events.service;
 
-import com.campus.events.dto.ParticipantDTO;
+import com.campus.events.dto.ParticipantDto;
 import com.campus.events.mapper.ParticipantMapper;
-import com.campus.events.model.Event;
 import com.campus.events.model.Participant;
 import com.campus.events.repository.ParticipantRepository;
 import org.slf4j.Logger;
@@ -23,17 +22,23 @@ public class ParticipantService {
     @Autowired
     private ParticipantMapper participantMapper;
 
-    public List<ParticipantDTO> getAllParticipants() {
+    public List<ParticipantDto> getAllParticipants() {
         List<Participant> participants = participantRepository.findAll();
         return participantMapper.toDto(participants);
     }
 
-    public ParticipantDTO getParticipantById(Long id) {
+    public ParticipantDto getParticipantById(Long id) {
         Participant participant = participantRepository.findById(id).orElse(null);
         return participantMapper.toDto(participant);
     }
 
-    public ParticipantDTO updateParticipant(Long id, ParticipantDTO participantDTO) {
+    public ParticipantDto addParticipant(ParticipantDto participantDto) {
+        Participant p = participantMapper.toEntity(participantDto);
+        Participant savedParticipant = participantRepository.save(p);
+        return participantMapper.toDto(savedParticipant);
+    }
+
+    public ParticipantDto updateParticipant(Long id, ParticipantDto participantDTO) {
         Participant p = participantRepository.findById(id).orElseThrow(
                 ()-> new ResponseStatusException(
                         HttpStatus.NOT_FOUND,  String.format("Participant not found with id %s", id)

@@ -1,6 +1,6 @@
 package com.campus.events.service;
 
-import com.campus.events.dto.EventDTO;
+import com.campus.events.dto.EventDto;
 import com.campus.events.mapper.EventMapper;
 import com.campus.events.model.Event;
 import com.campus.events.repository.EventRepository;
@@ -23,23 +23,23 @@ public class EventService {
     @Autowired
     private EventMapper eventMapper;
 
-    public List<EventDTO> getAllEvents() {
+    public List<EventDto> getAllEvents() {
         List<Event> events = eventRepository.findAllByOrderByStartDateTimeAsc();
         return eventMapper.toDto(events);
     }
 
-    public EventDTO getEventById(Long id) {
+    public EventDto getEventById(Long id) {
         Event event = eventRepository.findById(id).orElse(null);
         return eventMapper.toDto(event);
     }
 
-    public EventDTO addEvent(EventDTO eventDTO) {
+    public EventDto addEvent(EventDto eventDTO) {
         Event e =  eventMapper.toEntity(eventDTO);
         Event savedEvent = eventRepository.save(e);
         return eventMapper.toDto(savedEvent);
     }
 
-    public EventDTO updateEvent(Long id, EventDTO eventDTO) {
+    public EventDto updateEvent(Long id, EventDto eventDTO) {
         Event e = eventRepository.findById(id).orElseThrow(
                 ()-> new ResponseStatusException(
                         HttpStatus.NOT_FOUND,  String.format("Event not found with id %s", id)

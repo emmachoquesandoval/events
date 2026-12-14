@@ -1,10 +1,8 @@
 package com.campus.events.dto;
 
-import jakarta.persistence.Column;
-
 import java.time.LocalDateTime;
 
-public record EventDTO(
+public record EventDto(
         String title,
         String description,
         String location,

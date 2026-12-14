@@ -1,6 +1,6 @@
 package com.campus.events.service;
 
-import com.campus.events.dto.RegistrationDTO;
+import com.campus.events.dto.RegistrationDto;
 import com.campus.events.mapper.RegistrationMapper;
 import com.campus.events.model.Registration;
 import com.campus.events.repository.RegistrationRepository;
@@ -22,17 +22,23 @@ public class RegistrationService {
     @Autowired
     private RegistrationMapper registrationMapper;
 
-    public List<RegistrationDTO> getAllRegistrations() {
+    public List<RegistrationDto> getAllRegistrations() {
         List<Registration> registrations = registrationRepository.findAll();
         return registrationMapper.toDto(registrations);
     }
 
-    public RegistrationDTO getRegistrationById(Long id) {
+    public RegistrationDto getRegistrationById(Long id) {
         Registration registration = registrationRepository.findById(id).orElse(null);
         return registrationMapper.toDto(registration);
     }
 
-    public RegistrationDTO updateRegistration(Long id, RegistrationDTO registrationDTO) {
+    public RegistrationDto addRegistration(RegistrationDto registrationDto) {
+        Registration r = registrationMapper.toEntity(registrationDto);
+        Registration savedRegistration = registrationRepository.save(r);
+        return registrationMapper.toDto(savedRegistration);
+    }
+
+    public RegistrationDto updateRegistration(Long id, RegistrationDto registrationDTO) {
         Registration r = registrationRepository.findById(id).orElseThrow(
                 () -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND,
@@ -53,5 +59,4 @@ public class RegistrationService {
         log.info("Registration with id: {} deleted", id);
         registrationRepository.deleteById(id);
     }
-
 }

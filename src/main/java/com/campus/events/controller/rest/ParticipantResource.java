@@ -1,8 +1,7 @@
-package com.example.accessing_data_jpa2.controller.rest;
+package com.campus.events.controller.rest;
 
-import com.example.accessing_data_jpa2.dto.CustomerDto;
-import com.example.accessing_data_jpa2.model.Customer;
-import com.example.accessing_data_jpa2.service.CustomerService;
+import com.campus.events.dto.ParticipantDto;
+import com.campus.events.service.ParticipantService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -10,45 +9,37 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping(CustomerResource.CUSTOMERS)
-public class CustomerResource {
-    public static final String CUSTOMERS = "/customers";
+@RequestMapping(ParticipantResource.PARTICIPANTS)
+public class ParticipantResource {
+    public static final String PARTICIPANTS = "api/v1/participants";
 
     @Autowired
-    CustomerService customerService;
+    private ParticipantService participantService;
 
     @GetMapping
-    public ResponseEntity<List<CustomerDto>> getCustomers(@RequestParam(name = "lastName", required = false) String lastName) {
-        if(lastName != null) {
-            return ResponseEntity.ok(customerService.getCustomersByLastName(lastName));
-        } else {
-            return ResponseEntity.ok(customerService.getAllCustomers());
-        }
-
+    public ResponseEntity<List<ParticipantDto>> getAllParticipants() {
+        return ResponseEntity.ok(participantService.getAllParticipants());
     }
-
     @GetMapping("/{id}")
-    public ResponseEntity<CustomerDto> getCustomerById(@PathVariable("id") Long id) {
-        CustomerDto dto = customerService.getCustomerById(id);
-        return ResponseEntity.ok(dto);
+    public ResponseEntity<ParticipantDto> getParticipantById(@PathVariable Long id) {
+        return ResponseEntity.ok(participantService.getParticipantById(id));
     }
 
     @PostMapping
-    public ResponseEntity<CustomerDto> createCustomer(@RequestBody CustomerDto customerDto) {
-        CustomerDto cdto = customerService.addCustomer(customerDto);
-        return ResponseEntity.ok(cdto);
+    public ResponseEntity<ParticipantDto> createParticipant(@RequestBody ParticipantDto participantDto) {
+        ParticipantDto pdto = participantService.addParticipant(participantDto);
+        return ResponseEntity.ok(pdto);
     }
 
-    @PutMapping("/{id}")
-    public ResponseEntity<CustomerDto> updateCustomer(@PathVariable("id") Long id, @RequestBody CustomerDto customerDto) {
-        CustomerDto cdto = customerService.updateCustomer(id, customerDto);
-        return ResponseEntity.ok(cdto);
+    @PutMapping("participants/{id}")
+    public ResponseEntity<ParticipantDto> updateParticipant(@PathVariable Long id, @RequestBody ParticipantDto participantDto) {
+        ParticipantDto pdto = participantService.updateParticipant(id, participantDto);
+        return ResponseEntity.ok(pdto);
     }
 
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteCustomer(@PathVariable("id") Long id) {
-        customerService.deleteCustomer(id);
+    @DeleteMapping("participants/{id}")
+    public ResponseEntity<Void> deleteParticipant(@PathVariable("id") Long id) {
+        participantService.deleteParticipant(id);
         return ResponseEntity.ok(null);
     }
-
 }

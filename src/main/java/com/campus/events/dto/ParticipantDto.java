@@ -1,6 +1,6 @@
 package com.campus.events.dto;
 
-public record ParticipantDTO(
+public record ParticipantDto(
         String name,
         String email
 )
