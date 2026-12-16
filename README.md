@@ -1,58 +1,121 @@
 # Campus Events API
 
-Proyecto backend para gestionar eventos de un campus, participantes e inscripciones. Los requisitos y la rúbrica de evaluación están disponibles en [Tasca.md](Tasca.md).
+API backend para gestionar eventos de un campus, sus participantes y las inscripciones. El proyecto está desarrollado con Java, Spring Boot y Spring Data JPA; los requisitos completos están en [Tasca.md](Tasca.md).
 
-## Estado del proyecto
+## Estado actual
 
-El proyecto está en desarrollo: dispone de entidades, repositorios, servicios y DTO, pero todavía no tiene controladores REST. Por tanto, los endpoints solicitados en la tarea y los ejemplos de `curl` de abajo aún no funcionan. También quedan pendientes, entre otros requisitos, las validaciones, el filtro por estado y la configuración final de PostgreSQL.
+La aplicación ya tiene recursos REST, servicios, repositorios, entidades, DTO y mappers. El CRUD de eventos está expuesto bajo `/api/v1/events`. El resto de la API está parcialmente implementado: las rutas de actualización y borrado de participantes tienen un prefijo duplicado, las rutas de inscripciones no coinciden completamente con los requisitos y el filtro de eventos por estado todavía no está implementado. Tampoco están completas las validaciones.
 
-La tarea solicita Spring Boot 3; actualmente el proyecto declara Spring Boot 4.2.0 en `pom.xml`, por lo que hay que revisar esta diferencia antes de la entrega.
+La tarea pide Spring Boot 3, pero `pom.xml` actualmente declara Spring Boot 4.2.0 y Java 21. Revisa esta diferencia antes de la entrega.
 
-## Tecnologías y estructura
+## Tecnologías y arquitectura
 
 - Java 21 y Spring Boot 4.2.0.
-- Maven Wrapper para compilar y ejecutar.
-- Spring Data JPA y H2 en memoria; el controlador de PostgreSQL está incluido como dependencia.
-- MapStruct para convertir entre entidades y DTO.
-- `model`: entidades JPA; `repository`: acceso a datos; `service`: operaciones de negocio; `dto` y `mapper`: transferencia y conversión de datos.
+- Maven Wrapper para compilar, probar y ejecutar.
+- Spring Data JPA con H2 en memoria para desarrollo y configuración de PostgreSQL en el perfil `prod`.
+- DTO y MapStruct para transferir datos entre la API y las entidades.
 
-## Compilación y ejecución
+### Arquitectura actual
 
-Requisitos: JDK 21 y conexión a Internet para descargar Maven y las dependencias en la primera ejecución. Desde la raíz del proyecto:
+ ```mermaid
+ flowchart LR
+     C[Cliente: curl o IntelliJ HTTP Client] --> R[Recursos REST]
+     R --> S[Servicios]
+     R <--> DTO[DTO]
+     S <--> M[MapStruct]
+     M <--> E[Entidades JPA]
+     S --> Repo[Repositorios Spring Data JPA]
+     Repo --> E
+     E --> DS[Datasource según perfil]
+     DS --> H2[(H2: perfil dev)]
+     DS --> PG[(PostgreSQL: perfil prod)]
+ ```
 
-```bash
-./mvnw clean package
-./mvnw spring-boot:run
-```
+### Modelo de datos
 
-Para ejecutar las pruebas por separado:
+ ```mermaid
+ erDiagram
+     EVENT ||--o{ REGISTRATION : "tiene"
+     PARTICIPANT ||--o{ REGISTRATION : "realiza"
+ 
+     EVENT {
+         Long id
+         String title
+         String description
+         String location
+         LocalDateTime startDateTime
+         LocalDateTime endDateTime
+         EventStatus status
+     }
+     PARTICIPANT {
+         Long id
+         String name
+         String email
+     }
+     REGISTRATION {
+         Long id
+         LocalDate registrationDate
+         RegistrationStatus status
+         Long event_id
+         Long participant_id
+     }
+ ```
 
-```bash
-./mvnw test
-```
+Las relaciones con `Registration` representan las claves foráneas que existen en esa entidad. La relación inversa de `Participant` requiere revisión: actualmente está declarada como una relación consigo misma, no como una colección de inscripciones.
 
-En Windows, utiliza `mvnw.cmd` en lugar de `./mvnw`.
+## Compilar y ejecutar
+
+Requisitos: JDK 21 y conexión a Internet para descargar Maven y las dependencias en la primera ejecución. Ejecuta desde la raíz del proyecto:
+
+ ```bash
+ ./mvnw clean package
+ ./mvnw spring-boot:run
+ ```
+
+La aplicación queda disponible en `http://localhost:8080`. Para ejecutar solo las pruebas:
+
+ ```bash
+ ./mvnw test
+ ```
+
+En Windows, usa `mvnw.cmd` en lugar de `./mvnw`.
 
 ## Base de datos de desarrollo
 
-La aplicación usa H2 en memoria y carga datos iniciales desde `src/main/resources/data.sql`. Los datos desaparecen al detenerla. Con la aplicación en marcha, abre [http://localhost:8080/h2-console](http://localhost:8080/h2-console) y utiliza los valores de `src/main/resources/application.yaml`:
+El perfil `dev` está activo por defecto y utiliza H2 en memoria. Los datos iniciales se cargan desde `src/main/resources/data.sql` y se pierden al detener la aplicación. La consola H2 está en [http://localhost:8080/h2-console](http://localhost:8080/h2-console):
 
 | Campo | Valor |
-|---|---|
+ |---|---|
 | JDBC URL | `jdbc:h2:mem:testdb` |
-| User Name | `emma` |
-| Password | `http` |
+| Usuario | `emma` |
+| Contraseña | `http` |
 
-Por ejemplo, ejecuta `SELECT * FROM event;`. Estas credenciales son únicamente para desarrollo. Para la entrega, debe configurarse y verificarse la conexión a PostgreSQL.
+Estos datos son solo para desarrollo. La conexión de producción con PostgreSQL está definida en el perfil `prod` y debe verificarse en el entorno de despliegue.
 
-## API prevista
+## Ejemplos de uso
 
-La tarea define el prefijo `/api/v1` y operaciones CRUD para eventos y participantes, gestión de inscripciones y filtrado de eventos por estado. Aún es necesario implementar los controladores y completar estas operaciones. Como referencia, una vez implementadas, se podrán probar consultas como estas:
+Los siguientes ejemplos usan el CRUD de eventos, que sí está expuesto actualmente. Para listar los eventos:
 
-```bash
-curl http://localhost:8080/api/v1/events
-curl http://localhost:8080/api/v1/participants
-curl 'http://localhost:8080/api/v1/events?status=PLANNED'
-```
+ ```bash
+ curl -i http://localhost:8080/api/v1/events
+ ```
 
-Consulta [Tasca.md](Tasca.md) para el listado completo de endpoints y requisitos pendientes.
+Para crear un evento:
+
+ ```bash
+ curl -i -X POST http://localhost:8080/api/v1/events \
+   -H 'Content-Type: application/json' \
+   -d '{
+     "title": "Taller de Spring",
+     "description": "Introducción a Spring Boot",
+     "location": "Aula 201",
+     "startDateTime": "2027-06-10T10:00:00",
+     "endDateTime": "2027-06-10T12:00:00",
+     "status": "PLANNED"
+   }'
+ ```
+
+También puedes probar peticiones desde `events.http` con el cliente HTTP integrado en IntelliJ IDEA (HTTP Client); no es necesario usar Postman. Las rutas de participantes, inscripciones y el filtro por estado no deben considerarse funcionales hasta completar su implementación.
+
+Consulta [Tasca.md](Tasca.md) para ver todos los endpoints y requisitos solicitados.
+ 
